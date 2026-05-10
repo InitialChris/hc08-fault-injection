@@ -1,0 +1,49 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "debug",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/firmware/build/Debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "relase",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/firmware/build/Relase",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Relase"
+            }
+        },
+        {
+            "name": "board-f401",
+            "hidden": true,
+            "toolchainFile": "${sourceDir}/firmware/STM32F401/cmake/gcc-arm-none-eabi.cmake",
+            "cacheVariables": {"ACTIVE_BOARD_NAME": "STM32F401"}
+        },
+        {  
+            "name": "app-glitcher",
+            "hidden": true,
+            "cacheVariables": {"ACTIVE_APP": "Glitcher"}
+        },
+        {  
+            "name": "app-dumper",
+            "hidden": true,
+            "cacheVariables": {"ACTIVE_APP": "Dumper"}
+        },
+        {
+            "name": "F401RE-Dumper",
+            "displayName": "F401RE - Dumper",
+            "inherits": ["debug", "board-f401", "app-dumper"]
+        },
+        {
+            "name": "F401RE-Glitcher",
+            "displayName": "F401RE - Glitcher",
+            "inherits": ["debug", "board-f401", "app-glitcher"]
+        }
+    ]
+}

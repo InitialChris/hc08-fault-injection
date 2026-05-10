@@ -1,0 +1,9 @@
+build/
+mx.scratch
+.clangd
+
+**/.settings/*
+
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json

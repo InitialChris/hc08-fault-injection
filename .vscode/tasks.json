@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Flash firmware",
+            "type": "shell",
+            "command": "cube",
+            "args": [
+                "programmer",
+                "-c", "port=SWD", "mode=UR",
+                "-w", "${command:cmake.launchTargetPath}",
+                "-v",
+                "-rst"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
