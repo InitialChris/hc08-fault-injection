@@ -25,6 +25,12 @@
             "toolchainFile": "${sourceDir}/firmware/STM32F401/cmake/gcc-arm-none-eabi.cmake",
             "cacheVariables": {"ACTIVE_BOARD_NAME": "STM32F401"}
         },
+        {
+            "name": "board-f411",
+            "hidden": true,
+            "toolchainFile": "${sourceDir}/firmware/STM32F411/cmake/gcc-arm-none-eabi.cmake",
+            "cacheVariables": {"ACTIVE_BOARD_NAME": "STM32F411"}
+        },
         {  
             "name": "app-glitcher",
             "hidden": true,
@@ -44,6 +50,16 @@
             "name": "F401RE-Glitcher",
             "displayName": "F401RE - Glitcher",
             "inherits": ["debug", "board-f401", "app-glitcher"]
+        },
+        {
+            "name": "F411RE-Dumper",
+            "displayName": "F411RE - Dumper",
+            "inherits": ["debug", "board-f411", "app-dumper"]
+        },
+        {
+            "name": "F411RE-Glitcher",
+            "displayName": "F411RE - Glitcher",
+            "inherits": ["debug", "board-f411", "app-glitcher"]
         }
     ]
 }
